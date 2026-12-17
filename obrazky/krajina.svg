@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" shape-rendering="crispEdges">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#54b9f4"/><stop offset=".68" stop-color="#b5eafa"/><stop offset="1" stop-color="#e8f7d8"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<!-- sun -->
+<g fill="#ffe36e"><rect x="1456" y="144" width="192" height="192"/><rect x="1520" y="80" width="64" height="320"/><rect x="1392" y="208" width="320" height="64"/></g><rect x="1520" y="208" width="64" height="64" fill="#fff39a"/>
+<!-- clouds -->
+<g fill="#fffdf2"><path d="M176 256h96v-48h144v48h96v48h48v96H128v-96h48zM816 400h128v-64h160v64h96v48h48v96H768v-96h48zM1200 176h80v-48h128v48h80v48h48v80h-384v-80h48z"/></g>
+<g fill="#d9f6ff"><rect x="176" y="352" width="384" height="48"/><rect x="816" y="496" width="432" height="48"/><rect x="1200" y="256" width="336" height="48"/></g>
+<!-- far hills -->
+<path fill="#a2d890" d="M0 656h128v-64h160v-96h96v128h128v-64h160v-96h96v128h160v-64h160v-96h96v128h160v-64h192v-96h96v160h128v256H0z"/>
+<path fill="#76c47c" d="M0 752h160v-96h160v-64h96v96h160v64h160v-96h160v-96h96v96h160v64h160v-96h160v-64h96v96h192v256H0z"/>
+<!-- foreground -->
+<path fill="#4fae68" d="M0 864h160v-64h128v64h160v-96h160v64h192v-64h160v96h160v-64h160v64h160v-96h128v96h192v216H0z"/>
+<path fill="#358d58" d="M0 976h224v-64h128v64h160v-80h96v80h192v48h160v-64h160v-64h96v80h160v-64h128v64h224v104H0z"/>
+<!-- flowers and grass -->
+<g fill="#ffdf62"><rect x="292" y="832" width="24" height="24"/><rect x="316" y="808" width="24" height="24"/><rect x="340" y="832" width="24" height="24"/><rect x="1336" y="928" width="24" height="24"/><rect x="1360" y="904" width="24" height="24"/><rect x="1384" y="928" width="24" height="24"/></g>
+<g fill="#fff3d4"><rect x="824" y="904" width="24" height="24"/><rect x="848" y="880" width="24" height="24"/><rect x="872" y="904" width="24" height="24"/></g>
+<g fill="#83d17c"><rect x="80" y="864" width="24" height="48"/><rect x="104" y="840" width="24" height="72"/><rect x="1712" y="896" width="24" height="48"/><rect x="1736" y="872" width="24" height="72"/><rect x="560" y="984" width="24" height="48"/><rect x="584" y="960" width="24" height="72"/></g>
+</svg>

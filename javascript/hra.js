@@ -24,7 +24,7 @@ let bg;
 let coin;
 let demo;
 let penize;
-let pocet = 0;
+let pocet = 10;
 let navbar1;
 let navbar2;
 
@@ -38,6 +38,10 @@ function preload() {
     this.load.spritesheet("player2", "../spritesheets/2.png", { frameWidth: 768, frameHeight: 256 });
     this.load.image("navbar1", "../obrazky/navbar1.png");
     this.load.image("navbar2", "../obrazky/navbar2.png");
+    this.load.image("button2", "../obrazky/upgrade2.png");
+    this.load.spritesheet("player3", "../spritesheets/3.png", { frameWidth: 768, frameHeight: 256 });
+    this.load.image("button3", "../obrazky/upgrade3.png");
+    
 }
 
 
@@ -71,22 +75,20 @@ function create() {
         frameRate: 10,
         repeat: -1
     })
+    this.anims.create({
+        key: "demo3",
+        frames: this.anims.generateFrameNumbers("player3", {
+            start: 0,
+            end: 80
+        }),
+        frameRate: 10,
+        repeat: -1
+    })
 
     //demo//
 
 
-    demo = this.add.sprite(960, 540, "player").setScale(0.5);
-    demo.play("demo");
-
-    demo.on("animationrepeat", (animation) => {
-        if (animation.key === "demo2") {
-            pocet += 5;
-            penize.setText(`Coins: ${pocet}`);
-        } else if (animation.key === "demo") {
-            pocet += 1;
-            penize.setText(`Coins: ${pocet}`);
-        }
-    });
+    
 
 
     //cocin//
@@ -106,40 +108,67 @@ function create() {
 
     //button//
 
-    this.add.image(500, 550, "button").setScale(0.5).setInteractive().on("pointerdown", () => {
-        if (pocet >= 1) {
-            pocet -= 1;
-            penize.setText(`Coins: ${pocet}`);
-            demo.play("demo2");
+   
 
-        }
-        else {
-            this.add.text(500, 600, "Not enough coins!", { font: "32px Arial", fill: "#ff0000" });
-
-        }
-    });
+    buttons = this.add.group();
 
 
+    
     //navbar//
     navbar1 = this.add.image(750, 50, "navbar1").setScale(0.9);
     navbar2 = this.add.image(750, 50, "navbar2").setScale(0.80);
 
     player = this.add.group();
 
-    navbar2.setInteractive({ useHandCursor: true });
+navbar2.setInteractive({ useHandCursor: true });
 navbar2.on("pointerdown", () => {
     if (pocet >= 1) {
         pocet -= 1;
         penize.setText(`Coins: ${pocet}`);
 
-        const d = player.create(500, 540, "player").setScale(0.5);
+        const y = 250 + player.getLength() * 125;
+
+        const d = player.create(960, y, "player").setScale(0.5);
         d.play("demo");
-        d.on("animationrepeat", () => {
-            pocet += 1;
+        d.on("animationrepeat", (animation) => {
+            if (animation.key === "demo") {
+                pocet += 1;
+            } else if (animation.key === "demo2") {
+                pocet += 2;
+            } else if (animation.key === "demo3") {
+                pocet += 3;
+            }
+
+
             penize.setText(`Coins: ${pocet}`);
+        });
+
+        const b = buttons.create(550, y , "button").setScale(0.5);
+        
+        b.setInteractive({ useHandCursor: true });
+        b.on("pointerdown", () => {
+            if (pocet >= 1) {
+                pocet -= 1;
+                penize.setText(`Coins: ${pocet}`);
+                d.play("demo2");
+                b.setTexture("button2");
+                
+            }
+            if (b.texture.key === "button2" && pocet >= 2) {
+                b.on("pointerdown", () => {
+                    pocet -= 2;
+                    penize.setText(`Coins: ${pocet}`);
+                    d.play("demo3");
+                    b.setTexture("button3").setScale(1);
+                });
+            }
+            
         });
     }
 });
+
+
+
         
             
             
